@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+client/node_modules/
+client/dist/
+.env
+.env.local
+
+db.sqlite3
+evidencias/GLAB-S12-Servicios-Web-completo.docx
+
+.env.*
+!.env.example
+!**/.env.example

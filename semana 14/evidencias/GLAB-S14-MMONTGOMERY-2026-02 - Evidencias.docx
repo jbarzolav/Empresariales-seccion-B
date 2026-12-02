@@ -1,0 +1,275 @@
+--------------------------------------------------------------------------------
+
+
+
+
+
+
+                                                            
+                                                                             14
+
+                            Componentes de una aplicación de comercio electrónico.
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            Michael Montgomery Rosell
+                            
+                            
+                            
+                            
+                            Desarrollo de Aplicaciones Empresariales
+                            
+                            
+                            4-C24-A 
+
+  I. --------------------------------------------------------------------------------
+   Capacidades
+     a. --------------------------------------------------------------------------------
+      Capacidad terminal:
+Implementar los principales componentes de la aplicación de comercio electrónico.
+
+Sub-componentes:
+- Implementa los principales componentes de la aplicación de comercio electrónico: base de datos, rutas, vistas y plantillas.
+- Publica un punto de ingreso en la API y consume la identidad del usuario desde el cliente.
+- Mantiene el carrito como estado compartido entre pantallas y lo conserva entre recargas.
+--------------------------------------------------------------------------------
+   
+  II. --------------------------------------------------------------------------------
+   Seguridad
+     a. --------------------------------------------------------------------------------
+      En este laboratorio está prohibida la manipulación del hardware y de las
+conexiones eléctricas o de red de los equipos, así como la ingestión de
+alimentos o bebidas en las estaciones de trabajo.
+Ubicar mochilas y maletines en el lugar destinado para ello, de modo que no
+obstruyan el paso ni las salidas.
+Al terminar la sesión, cerrar las sesiones abiertas en el equipo  -- incluidas
+las del repositorio y las de los servicios en línea que use la aplicación --  y
+dejar la estación de trabajo y la silla limpias y ordenadas.
+
+--------------------------------------------------------------------------------
+   
+  III. --------------------------------------------------------------------------------
+   Fundamento teórico
+     a. --------------------------------------------------------------------------------
+      Revisar, antes de iniciar el laboratorio, el material de la sesión de aula de
+la semana publicado en el campus virtual: la presentación del tema y el
+cuestionario de refuerzo. Cada laboratorio implementa lo que la sesión de
+aula presentó; sin ese repaso, el tiempo de laboratorio se va en entender el
+concepto en vez de en construirlo.
+El proyecto del laboratorio es acumulativo: cada semana se parte del
+resultado de la anterior, no de un proyecto en blanco.
+
+--------------------------------------------------------------------------------
+   
+  IV. --------------------------------------------------------------------------------
+   Normas empleadas
+     a. --------------------------------------------------------------------------------
+      Código Python según PEP 8 y la estructura de proyecto de Django: una
+aplicación por responsabilidad, modelos en singular, migraciones versionadas
+y `settings.py` sin credenciales escritas a mano.
+Código JavaScript según el estándar de ReactJS: componentes en PascalCase,
+hooks con el prefijo `use` y una carpeta por componente.
+Todo el código, los nombres de variables y los comentarios se escriben en
+inglés; los entregables y las explicaciones, en español.
+
+--------------------------------------------------------------------------------
+   
+  V. --------------------------------------------------------------------------------
+   Recursos
+     a. --------------------------------------------------------------------------------
+      Cada estudiante trabaja en un equipo con Windows 10 o superior, con Python
+3.12 o superior, Node.js 20 o superior, Git y Visual Studio Code instalados,
+y con acceso a internet.
+Cuentas necesarias: una cuenta de GitHub para el repositorio del equipo y las
+de los servicios en línea que pida la sesión (la pasarela de pago en la
+semana 16 trabaja en modo de pruebas, nunca con dinero real).
+
+--------------------------------------------------------------------------------
+   
+  VI. --------------------------------------------------------------------------------
+   Metodología para el desarrollo de la tarea
+     a. --------------------------------------------------------------------------------
+      El laboratorio se desarrolla en equipo, repartiendo el trabajo entre los
+integrantes y dejando constancia de quién hizo qué.
+El proyecto se sube a un solo repositorio de GitHub por equipo. La evidencia
+de cada laboratorio se registra en la sección de desarrollo del entregable
+con este formato: nombre del alumno, título del desarrollo, captura del
+resultado, código, explicación del resultado y casos de prueba, más una
+captura de la estructura del proyecto en el editor.
+El entregable se sube al campus virtual dentro del plazo de la semana.
+
+--------------------------------------------------------------------------------
+   
+  VII. --------------------------------------------------------------------------------
+   Procedimiento
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+1. Partir del proyecto de la semana 13 y añadir en Django los modelos del pedido: Order con su usuario, su fecha y su estado, y OrderItem con producto, cantidad y el precio del momento de la compra.
+2. Migrar y registrar los dos modelos en el administrador, con el pedido mostrando sus líneas como bloque dentro del formulario.
+3. Escribir los serializadores de usuario y de credenciales, y la vista de ingreso que valida contra el sistema de autenticación de Django y responde con la identidad y un token (TokenAuthentication de Django REST Framework, con rest_framework.authtoken instalado y migrado; en la semana 15 se cambia por JWT) o con el error correspondiente.
+4. Declarar la ruta del punto de ingreso, crear dos usuarios de prueba desde el administrador  -- las credenciales se acuerdan en clase, no se copian de ninguna guía --  y probar el ingreso desde un cliente REST anotando las respuestas de éxito y de fallo.
+5. Escribir el servicio de ingreso en el cliente de React y la pantalla de ingreso con su formulario controlado y su mensaje de error.
+6. Guardar la identidad y el token devueltos en el estado de la aplicación y en el navegador, enviar el token en la cabecera Authorization de las peticiones que exigen identidad, y mostrar en la cabecera el nombre del usuario y la opción de salir.
+7. Añadir el enrutado de las pantallas de la tienda  -- catálogo, detalle, carrito, ingreso y mis pedidos --  y proteger las que exigen identidad, también en el servidor: las vistas de pedidos llevan IsAuthenticated, porque ocultar la pantalla en React no impide llamar a la API.
+8. Implementar el carrito: estado compartido con las operaciones de agregar, cambiar cantidad y quitar; contador visible en la cabecera y persistencia en el navegador.
+9. Escribir la pantalla del carrito con el detalle de las líneas y el total calculado, dejando claro que ese total es provisional hasta que lo confirme el servidor.
+10. Implementar la creación del pedido: el cliente envía las líneas y el servidor calcula el total, descuenta las existencias y devuelve el pedido creado con su estado inicial; añadir la ruta que lista solo los pedidos del usuario identificado, que es la que usa la pantalla <<mis pedidos>>.
+11. Comprobar el caso de la última unidad: dos pedidos seguidos del mismo producto cuando solo queda una unidad, y documentar qué respondió la API y qué mostró la interfaz.
+12. Registrar en el entregable la tabla servidor/cliente de las piezas implementadas y la justificación del momento en que se descuenta el stock (al crear el pedido, como en el paso 10, o al pagarlo) y qué haría falta si los dos pedidos llegaran a la vez.
+13. Subir los dos proyectos al repositorio del equipo y el entregable al campus virtual.
+
+Cómo se evalúa este laboratorio (20 puntos)
+
+Se califica con esta rúbrica, la misma que verás en Canvas junto a tu nota.
+
+1. Implementa base de datos, rutas, vistas y plantillas de la tienda. (5 pts)
+   · Excelente (5)  --  Los cuatro componentes implementados y coherentes entre sí.
+   · Bueno (4)  --  Los cuatro están, con alguno menos desarrollado.
+   · Regular (3)  --  Falta alguno de los cuatro.
+   · Requiere mejora (2)  --  La tienda no llega a funcionar de punta a punta.
+   · No aceptable (0)  --  No implementa los componentes.
+
+2. Publica el punto de ingreso y consume la identidad del usuario desde el cliente. (5 pts)
+   · Excelente (5)  --  El ingreso funciona y el cliente sabe en todo momento quién está dentro.
+   · Bueno (4)  --  El ingreso funciona; la identidad se consulta más veces de las necesarias.
+   · Regular (3)  --  El ingreso funciona pero el cliente no usa la identidad.
+   · Requiere mejora (2)  --  El ingreso falla en algún caso.
+   · No aceptable (0)  --  No hay punto de ingreso.
+
+3. Mantiene el carrito como estado compartido y lo conserva entre recargas. (5 pts)
+   · Excelente (5)  --  El carrito es el mismo en todas las pantallas y sobrevive a recargar la página.
+   · Bueno (4)  --  Compartido entre pantallas; se pierde al recargar.
+   · Regular (3)  --  Cada pantalla mantiene su propia copia del carrito.
+   · Requiere mejora (2)  --  El carrito pierde artículos al navegar.
+   · No aceptable (0)  --  No implementa el carrito.
+
+4. Entrega el repositorio con la tienda y sus observaciones. (5 pts)
+   · Excelente (5)  --  Explica dónde vive el carrito y por qué ahí.
+   · Bueno (4)  --  Entrega completa con observaciones breves.
+   · Regular (3)  --  Entrega el código sin observaciones.
+   · Requiere mejora (2)  --  Entrega parcial o fuera de plazo.
+   · No aceptable (0)  --  No entrega.
+
+
+Conclusiones:
+  1.   
+                           Criterios de evaluación
+                                       
+                   Desarrollo de Aplicaciones Empresariales
+                              Rúbrica holística
+Elemento de la capacidad
+Implementar los principales componentes de la aplicación de comercio electrónico.
+Curso
+Desarrollo de Aplicaciones Empresariales
+Periodo
+                                    2026-2
+Actividad
+DAE - Lab14 - Comercio Electronico
+Semestre
+                                       4
+Nombre del alumno
+
+Semana
+                                      14
+Docente
+Michael Montgomery Rosell
+Fecha
+
+Sección
+                                       A
+                              Criterios a evaluar
+                                   Excelente
+                                     Bueno
+                                Requiere mejora
+                                 No aceptable
+                                Puntaje logrado
+Implementa base de datos, rutas, vistas y plantillas de la tienda. (5 pts)
+
+
+
+
+
+Publica el punto de ingreso y consume la identidad del usuario desde el cliente. (5 pts)
+
+
+
+
+
+Mantiene el carrito como estado compartido y lo conserva entre recargas. (5 pts)
+
+
+
+
+
+Entrega el repositorio con la tienda y sus observaciones. (5 pts)
+
+
+
+
+
+                                     Total
+
+
+                              Acciones a cumplir
+                                     Menos
+Puntualidad y dedicación
+                                       1
+Cumplimiento de tiempos establecidos
+                                       1
+Conclusiones: ortografía y redacción
+                                       1
+                                 Puntaje total
+
+
+                Comentarios respecto del desempeño del alumno
+
+
+
+                                 Descripción
+Excelente
+Demuestra un completo entendimiento del problema o realiza la actividad cumpliendo todos los requerimientos especificados.
+Bueno
+Demuestra un considerable entendimiento del problema o realiza la actividad cumpliendo con la mayoría de los requerimientos especificados.
+Requiere mejora
+Demuestra un bajo entendimiento del problema o realiza la actividad con pocos de los requerimientos especificados.
+No aceptable
+No demuestra entendimiento del problema o actividad.
+Anexo: evidencias de desarrollo  --  Semana 14
+Se conserva intacta la guía original. Este anexo sigue los trece pasos del procedimiento y documenta la aplicación local de Estudio Norte. Las imágenes son capturas reales del navegador; los resultados de API se anotan con su código HTTP y no se presentan como capturas de pantalla.Paso 1. Modelos de pedido y líneas
+Se añadieron Order y OrderItem. El pedido guarda usuario, fecha y estado; cada línea guarda producto, cantidad y precio unitario al momento de compra.Código y configuración: src/catalog/models.pyComprobación: La migración registra el precio histórico de la línea y exige cantidades positivas.Paso 2. Migración y administrador
+Se creó y aplicó la migración de los modelos. El administrador registra pedidos y muestra sus líneas dentro del formulario mediante un inline.Código y configuración: src/catalog/migrations/0002_order_orderitem.py, src/catalog/admin.pyComprobación: manage.py check: System check identified no issues.Paso 3. Serializadores y punto de ingreso
+El API valida credenciales con Django, devuelve identidad y token de DRF, permite consultar la identidad actual y revoca el token al cerrar sesión.Código y configuración: src/catalog/serializers.py, src/catalog/auth_views.py, src/catalog/auth_urls.py, src/config/settings.pyComprobación: Se usa TokenAuthentication con rest_framework.authtoken, como indica semana 14.Paso 4. Ruta de ingreso y respuestas de autenticación
+La ruta POST /api/auth/login/ fue consultada con una cuenta local de práctica. El caso correcto entregó token e identidad; la contraseña incorrecta produjo el error de validación.Código y configuración: src/catalog/auth_urls.py, src/catalog/auth_views.pyComprobación: Éxito: HTTP 200. Credenciales incorrectas: HTTP 400. No se incluyen contraseñas en este entregable.Paso 5. Servicio y pantalla de ingreso React
+La pantalla usa un formulario controlado y muestra el mensaje que devuelve el API cuando las credenciales no coinciden.Código y configuración: client/src/services/authService.js, client/src/CatalogApp.jsx                                       
+ Captura real 1. Formulario de ingreso y mensaje de credenciales incorrectas.
+Paso 6. Identidad, token y cierre de sesión
+El cliente persiste el token en localStorage, lo envía como Authorization: Token en las solicitudes protegidas y muestra la cuenta activa y la opción para salir.Código y configuración: client/src/services/api.js, client/src/CatalogApp.jsx, src/catalog/auth_views.py                                       
+  Captura real 2. Identidad activa, navegación y opción de cerrar sesión.
+Paso 7. Rutas de catálogo, detalle, carrito e historial
+Se puede navegar por catálogo, detalle de producto, carrito, ingreso y Mis pedidos. La API también exige IsAuthenticated para las consultas y la creación de pedidos.Código y configuración: client/src/CatalogApp.jsx, client/src/components/ProductDetailPage/ProductDetailPage.jsx, src/catalog/views.py                                       
+          Captura real 3. Catálogo con ocho productos y existencias.
+                                       
+           Captura real 4. Detalle del cuaderno con precio y stock.
+Paso 8. Carrito compartido y persistente
+El estado vive en CatalogApp y se comparte al navegar. Agregar, cambiar cantidad y quitar artículos actualiza el contador; localStorage conserva el carrito tras recargar.Código y configuración: client/src/CatalogApp.jsx                                       
+Captura real 5. Carrito con dos productos conservados y total provisional de S/ 114.80.
+Paso 9. Detalle del carrito y total provisional
+La pantalla presenta las líneas, cantidades y el total estimado. El texto explica que el servidor volverá a calcular precios y existencias al confirmar.Código y configuración: client/src/CatalogApp.jsx, client/src/services/orderService.js                                       
+Captura real 6. Carrito de un cuaderno, total provisional S/ 24.90 y botón de confirmación.
+Paso 10. Creación del pedido e historial propio
+Al confirmar, el servidor calcula el precio desde la base, guarda la línea y descuenta stock. GET /api/catalog/orders/ filtra por el usuario autenticado; Mis pedidos presenta fecha, estado, artículos y total.Código y configuración: src/catalog/serializers.py, src/catalog/views.py, client/src/CatalogApp.jsxComprobación: La lista autenticada devolvió dos pedidos de la cuenta de práctica, cada uno por S/ 24.90.                                       
+Captura real 7. Historial de los dos pedidos guardados para la cuenta autenticada.
+Paso 11. Última unidad: compra y rechazo del segundo pedido
+Con una unidad disponible, el primer POST creó el pedido 2 con HTTP 201 y dejó el stock en cero. El segundo POST del mismo producto respondió HTTP 409. En la interfaz, el carrito permaneció intacto y se mostró el detalle de existencias insuficientes.Código y configuración: src/catalog/serializers.py, src/catalog/views.pyComprobación: El stock se restauró a 21 al terminar la demostración. No se guardó un pedido parcial para el intento rechazado.                                       
+   Captura real 8. Mensaje del cliente: quedan 0 unidades y se solicitó 1.
+Paso 12. Arquitectura servidor/cliente y decisión de stock
+El stock se descuenta al crear el pedido, que es el momento elegido en el paso 10. La operación usa una transacción y select_for_update; SQLite no aplica bloqueo por fila, así que la concurrencia real requiere PostgreSQL y tratamiento de conflictos o reintentos.Código y configuración: README.md, src/catalog/serializers.pyPiezas implementadas
+PiezaServidor DjangoCliente ReactCatálogoModelos, serializadores, vistas y rutas REST.Servicios HTTP, catálogo, detalle y filtro.IdentidadLogin, registro, token, identidad actual y logout.Formulario, token persistido y cabecera de usuario.CarritoValida precio y disponibilidad al confirmar.Estado compartido, cantidades y persistencia local.PedidosCrea pedidos, descuenta stock y filtra por usuario.Confirma carrito y muestra Mis pedidos.Paso 13. Repositorio y entrega
+El repositorio local contiene el cliente, el servidor, migraciones, README y una copia del entregable en evidencias/. El README registra cómo iniciar ambas partes y las observaciones sobre carrito, precios y concurrencia.Código y configuración: README.md, client/, src/, evidencias/Comprobación: El documento queda listo para el equipo. No se afirma un push remoto ni una carga al campus: esas dos acciones no se ejecutaron.Nota sobre las capturas
+Las ocho imágenes incluidas son capturas reales del navegador y no se generaron ni retocaron. Se omitió la captura anterior del editor porque mostraba el puntero; por eso los archivos de código se identifican por ruta en cada paso. La guía original y la rúbrica se mantienen sin cambios.
